@@ -1,0 +1,20 @@
+/* GOLDEN PLAY Styles - abbreviated for push */
+:root {
+  --gold: #d4af37;
+  --gold-dark: #b8860b;
+  --bg: #0f0c08;
+  --bg-card: #1a1208;
+  --text: #f5f0e6;
+  --text-muted: #a89880;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.screen { display: none; }
+.screen.active { display: block; }
+/* Full styles are in the local file - this is a placeholder if needed */

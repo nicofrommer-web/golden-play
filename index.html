@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>GOLDEN PLAY</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1a1208">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GOLDEN PLAY">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-film-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-film-512.png">
+  <link rel="stylesheet" href="style.css">
+  <!-- Preload kritischer Ressourcen -->
+  <link rel="preload" href="style.css" as="style">
+  <link rel="preload" href="app.js" as="script">
+  <link rel="preload" href="icons/icon-film-192.png" as="image">
+  <link rel="preload" href="icons/icon-film-512.png" as="image">
+</head>
+<body>
+  <div id="app">
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen active">
+      <div class="login-container">
+        <div class="logo">
+          <img src="icons/icon-film-512.png" alt="GOLDEN PLAY" class="logo-img">
+          <h1>GOLDEN PLAY</h1>
+          <p>Premium IPTV Player</p>
+        </div>
+        <form id="login-form">
+          <div class="form-group">
+            <label>Server URL</label>
+            <input type="url" id="server" placeholder="http://example.com:8080" required>
+          </div>
+          <div class="form-group">
+            <label>Benutzername</label>
+            <input type="text" id="username" placeholder="Username" required>
+          </div>
+          <div class="form-group">
+            <label>Passwort</label>
+            <input type="password" id="password" placeholder="Password" required>
+          </div>
+          <button type="submit" class="btn-primary">Anmelden</button>
+          <div id="login-error" class="error-message"></div>
+        </form>
+        <div class="divider">oder</div>
+        <div class="m3u-section">
+          <label class="file-label">
+            <input type="file" id="m3u-file" accept=".m3u,.txt" style="display:none">
+            <span class="btn-secondary">M3U-Datei auswählen</span>
+          </label>
+          <input type="text" id="m3u-url" placeholder="M3U URL eingeben">
+          <button id="load-m3u" class="btn-secondary">M3U laden</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="main-screen" class="screen">
+      <header class="header">
+        <h1>GOLDEN PLAY</h1>
+        <div class="header-actions">
+          <button id="search-btn" class="icon-btn" aria-label="Suche">🔍</button>
+          <button id="logout-btn" class="icon-btn" aria-label="Abmelden">🚪</button>
+        </div>
+      </header>
+
+      <div id="search-bar" class="search-bar" style="display:none">
+        <input type="text" id="search-input" placeholder="Suchen...">
+        <button id="close-search" class="icon-btn">✕</button>
+      </div>
+
+      <nav class="tabs">
+        <button class="tab active" data-tab="live">Live TV</button>
+        <button class="tab" data-tab="vod">Filme</button>
+        <button class="tab" data-tab="series">Serien</button>
+        <button class="tab" data-tab="favorites">★ Favoriten</button>
+      </nav>
+
+      <div id="categories" class="categories"></div>
+      <div id="content" class="content"></div>
+    </div>
+
+    <!-- Video Player Modal -->
+    <div id="player-modal" class="modal" style="display:none">
+      <div class="modal-content">
+        <button id="close-player" class="close-btn" aria-label="Schließen">✕</button>
+        <h2 id="player-title"></h2>
+        <video id="video-player" controls autoplay playsinline></video>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
